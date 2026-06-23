@@ -23,6 +23,7 @@ struct Offerview: View {
                                 .frame(height:80)
                             Text("Bonus & Offers")
                                 .font(.largeTitle.bold())
+                                .fontDesign(.rounded)
                         }
                         Text("Enjoy Trending Offers and Got Bonus")
                             .foregroundStyle(Color.secondary)
@@ -33,7 +34,7 @@ struct Offerview: View {
                     .cornerRadius(10)
                     List(db.offerList) { item in
                         if userEmail == item.email || item.email == "All"{
-                            NavigationLink(destination: offerDetailView()) {
+                            NavigationLink(destination: offerDetailView(data:Offer(email: item.email, title: item.title, image: item.image, description: item.description))) {
                                 HStack{
                                     Image(uiImage: item.image)
                                         .resizable()
