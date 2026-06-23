@@ -35,6 +35,7 @@ let database = CKContainer.default().publicCloudDatabase
                            let image = UIImage(data:data){
                             
                             DispatchQueue.main.async{
+                                self.offerList.removeAll()
                                 self.offerList.append(Offer(email: email, title: title, image: image, description: description))
                             }
                         }

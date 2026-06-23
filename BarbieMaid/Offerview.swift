@@ -9,7 +9,7 @@ import SwiftUI
 
 struct Offerview: View {
     @AppStorage("userEmail") var userEmail: String = ""
-
+@StateObject var radeemDB = RadeemSys()
     @StateObject private var db = OfferModel()
     
     var body: some View {
@@ -36,8 +36,7 @@ struct Offerview: View {
         }
         .refreshable {
             db.fetchOffers()
-            print(db.offerList)
-
+            
         }
         .onAppear{
             db.fetchOffers()
