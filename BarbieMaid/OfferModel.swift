@@ -15,6 +15,7 @@ let database = CKContainer.default().publicCloudDatabase
 
     func fetchOffers() {
         print("fetch offers functio called")
+        self.offerList.removeAll()
         let query = CKQuery(recordType: "Offer", predicate: NSPredicate(value: true))
         
         database.fetch(withQuery: query) { result in
@@ -35,7 +36,7 @@ let database = CKContainer.default().publicCloudDatabase
                            let image = UIImage(data:data){
                             
                             DispatchQueue.main.async{
-                                self.offerList.removeAll()
+                                
                                 self.offerList.append(Offer(email: email, title: title, image: image, description: description))
                             }
                         }

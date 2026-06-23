@@ -9,41 +9,59 @@ import SwiftUI
 
 struct Offerview: View {
     @AppStorage("userEmail") var userEmail: String = ""
-@StateObject var radeemDB = RadeemSys()
+    @StateObject var radeemDB = RadeemSys()
     @StateObject private var db = OfferModel()
     
     var body: some View {
-        VStack{
-            Text("Offers")
-            List(db.offerList) { item in
-                if userEmail == item.email || item.email == "All"{
-                    HStack{
-                        VStack{
-                            Text(item.title)
-                                .font(.headline)
-                            
-                            Text(item.description)
-                                .font(.subheadline)
+        NavigationStack{
+                    VStack{
+                    VStack{
+                        HStack{
+                            Image("bonus")
+                                .resizable()
+                                .scaledToFit()
+                                .frame(height:80)
+                            Text("Bonus & Offers")
+                                .font(.largeTitle.bold())
                         }
-                        
-                        Image(uiImage: item.image)
-                            .resizable()
-                            .scaledToFit()
-                            .frame(height: 200)
+                        Text("Enjoy Trending Offers and Got Bonus")
+                            .foregroundStyle(Color.secondary)
+                    }
+                    .padding(.horizontal , 30)
+                    .padding(.vertical)
+                    .background(.ultraThinMaterial)
+                    .cornerRadius(10)
+                    List(db.offerList) { item in
+                        if userEmail == item.email || item.email == "All"{
+                            NavigationLink(destination: offerDetailView()) {
+                                HStack{
+                                    Image(uiImage: item.image)
+                                        .resizable()
+                                        .scaledToFill()
+                                        .frame(height: 150)
+                                        .cornerRadius(20)
+                                        .shadow(color:.secondary,radius: 2)
+                                    
+                                }
+                                
+                            }
+                        }
                     }
                 }
+                
             }
-        }
-        .refreshable {
-            db.fetchOffers()
+            
+            .refreshable {
+                db.fetchOffers()
+                
+            }
+            .onAppear{
+                db.fetchOffers()
+            }
             
         }
-        .onAppear{
-            db.fetchOffers()
-        }
     }
-    
-}
+
 
 #Preview {
     Offerview()
