@@ -9,8 +9,9 @@ import Combine
 import Foundation
 import SwiftUI
 class RadeemSys:ObservableObject{
-    let database = CKContainer.default().publicCloudDatabase
+    let database = CKContainer.default().privateCloudDatabase
     @Published var radeemList:[radeemModel] = []
+    
     var recordId:CKRecord?
     func saveRadeem(offername:String,status:Bool){
         
@@ -23,41 +24,61 @@ class RadeemSys:ObservableObject{
                 self.recordId = data
                 print("saved data")
                 
-                }
-            
             }
+            
         }
-    func checkStatus(){
-        let query = CKQuery(recordType: "Radeem", predicate: NSPredicate(value: true))
-        guard let record = recordId else{return}
-        database.fetch(withRecordID: record.recordID) { data, error in
-            if let data = data{
-                let offer = data["offer"] as? String ?? ""
-                let status = data["status"] as? Bool ?? false
+    }
+    func fetchRadeem() {
+        
+        let query = CKQuery(
+            recordType: "Radeem",
+            predicate: NSPredicate(value: true)
+        )
+        
+        database.fetch(withQuery: query) { result in
+            switch result {
+                
+            case .success(let success):
+                print("sucessly fetched")
+                
+                let records = success.matchResults.compactMap { _, recordResult -> radeemModel? in
+                    
+                    guard let record = try? recordResult.get(),
+                          let offer = record["offer"] as? String,
+                          let status = record["status"] as? Bool
+                    else {
+                        return nil
+                    }
+                     print("Data is stored")
+                    return radeemModel(
+                        id: record.recordID,
+                        offer: offer,
+                        status: status
+                    )
+                }
                 
                 DispatchQueue.main.async {
-                    self.radeemList.append(radeemModel(offer: offer, status: status))
+                    self.radeemList = records
+                    print(self.radeemList)
                 }
                 
-                
-            }
-            else{
-                print("Data not Founf")
+            case .failure(let error):
+                print("Fetch Error: \(error.localizedDescription)")
             }
         }
-        
-        
     }
+    
+    
     // function for the updatinf the status of the radeemation
     func updateStatus(){
         let query = CKQuery(recordType: "Radeem", predicate: NSPredicate(value: true))
         guard let record = recordId else{return}
-
+        
         database.fetch(withRecordID: record.recordID) { data, error in
             if let data = data{
-            
+                
                 data["status"] = false as CKRecordValue
-//                print("Data is updated sucesssfully")
+                //                print("Data is updated sucesssfully")
                 
                 self.database.save(data) { data, error in
                     if let data = data{
@@ -67,12 +88,12 @@ class RadeemSys:ObservableObject{
                         print("Failed to update")
                     }
                 }
-                                
+                
                 
             }
             
         }
         
     }
-    }
+}
 

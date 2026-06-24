@@ -6,8 +6,9 @@
 //
 import SwiftUI
 import Foundation
+import CloudKit
 struct radeemModel:Identifiable{
-    let id :UUID = UUID()
+    let id :CKRecord.ID
     let offer : String
     let status : Bool
 }

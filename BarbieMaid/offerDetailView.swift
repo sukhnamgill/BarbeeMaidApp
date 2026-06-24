@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct offerDetailView: View {
+    @State var status:Bool = false
+    @StateObject var radeemSys = RadeemSys()
     var data:Offer
     var body: some View {
         
@@ -39,13 +41,48 @@ struct offerDetailView: View {
                         .font(.body)
                         .fontDesign(.rounded)
                 }
+                .onAppear(perform: {
+
+                })
                 .padding()
                 .background(.ultraThinMaterial)
                 .cornerRadius(10)
                 .shadow(color:.secondary,radius: 5)
                 
+                Button(status ? "Adready Used": "Use Now"){
+                    print("clicked")
+                    print(radeemSys.radeemList)
+                    if !status{
+                        for i in radeemSys.radeemList{
+                            print(i)
+                            if i.offer == data.title{
+                                print(i.offer)
+                                print(data.title)
+                                status = true
+                            }
+                            
+                        }
+                        if !status{
+                            radeemSys.saveRadeem(offername: data.title, status: true)
+                            status = true
+                            
+                        }
+                    }
+                    
+
+                    
+                }
+                .disabled(status)
                 
             }
+        }
+        .onAppear {
+//            print("data fetched")
+            
+            radeemSys.fetchRadeem()
+            
+            
+            
         }
     }
 }
