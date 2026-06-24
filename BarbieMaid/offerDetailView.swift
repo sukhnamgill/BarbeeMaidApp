@@ -121,9 +121,7 @@ struct offerDetailView: View {
             }
         }
         .sheet(isPresented: $sheetOpen, content: {
-            Text("This is View for used")
-            Text(data.coupanCode)
-        })
+            RadeemcardView(title: data.title, coupanCode: data.coupanCode)        })
         .onAppear {
 //            print("data fetched")
             
