@@ -34,7 +34,7 @@ struct Offerview: View {
                     .cornerRadius(10)
                     List(db.offerList) { item in
                         if userEmail == item.email || item.email == "All"{
-                            NavigationLink(destination: offerDetailView(data:Offer(email: item.email, title: item.title, image: item.image, description: item.description))) {
+                            NavigationLink(destination: offerDetailView(data:Offer(email: item.email, title: item.title, image: item.image, description: item.description,coupanCode:item.coupanCode,offerCode:item.offerCode,expiry: item.expiry))) {
                                 HStack{
                                     Image(uiImage: item.image)
                                         .resizable()

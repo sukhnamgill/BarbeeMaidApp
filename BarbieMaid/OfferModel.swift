@@ -29,6 +29,9 @@ let database = CKContainer.default().publicCloudDatabase
                         let title = record["title"] as? String ?? ""
                         let description = record["description"] as? String ?? ""
                         let email = record["email"] as? String ?? ""
+                        let coupanCode = record["coupanCode"] as? String ?? ""
+                        let offerCode = record["offerCode"] as? String ?? ""
+                        let expiry = record["expiry"] as? Date ?? Date()
 //                        let imageData = record["image"] as? Data
                         if let asset = record["image"] as? CKAsset,
                            let fileurl = asset.fileURL,
@@ -37,7 +40,7 @@ let database = CKContainer.default().publicCloudDatabase
                             
                             DispatchQueue.main.async{
                                 
-                                self.offerList.append(Offer(email: email, title: title, image: image, description: description))
+                                self.offerList.append(Offer(email: email, title: title, image: image, description: description,coupanCode: coupanCode,offerCode: offerCode,expiry: expiry))
                             }
                         }
                         print(title)

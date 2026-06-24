@@ -11,4 +11,5 @@ struct radeemModel:Identifiable{
     let id :CKRecord.ID
     let offer : String
     let status : Bool
+    let offerCode:String
 }

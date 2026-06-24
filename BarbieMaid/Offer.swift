@@ -11,4 +11,7 @@ struct Offer : Identifiable{
     let title:String
     let image:UIImage
     let description:String
+    let coupanCode:String
+    let offerCode:String
+    let expiry:Date
 }

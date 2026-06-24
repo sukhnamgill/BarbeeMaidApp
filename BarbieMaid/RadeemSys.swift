@@ -13,11 +13,12 @@ class RadeemSys:ObservableObject{
     @Published var radeemList:[radeemModel] = []
     
     var recordId:CKRecord?
-    func saveRadeem(offername:String,status:Bool){
+    func saveRadeem(offername:String,status:Bool,offerCode:String){
         
         let record = CKRecord(recordType: "Radeem")
         record["offer"] = offername as CKRecordValue
         record["status"] = status as CKRecordValue
+        record["offerCode"] = offerCode as CKRecordValue
         
         database.save(record) { record, _ in
             if let data = record{
@@ -45,7 +46,8 @@ class RadeemSys:ObservableObject{
                     
                     guard let record = try? recordResult.get(),
                           let offer = record["offer"] as? String,
-                          let status = record["status"] as? Bool
+                          let status = record["status"] as? Bool,
+                          let offerCode = record["offerCode"] as? String
                     else {
                         return nil
                     }
@@ -53,7 +55,8 @@ class RadeemSys:ObservableObject{
                     return radeemModel(
                         id: record.recordID,
                         offer: offer,
-                        status: status
+                        status: status,
+                        offerCode: offerCode
                     )
                 }
                 
