@@ -40,7 +40,7 @@ struct offerDetailView: View {
                     Text("Description:")
                         .font(.title3.bold())
                     Text(data.description)
-                        .font(.body)
+                        .font(.caption)
                         .fontDesign(.rounded)
                     
                     Text("Valid Till:")
@@ -54,6 +54,15 @@ struct offerDetailView: View {
                         Text(data.expiry,style:.date)
                             .foregroundStyle(Color.blue)
                     }
+                    
+                    Text("Note: Please use the coupon code after completing the service, during Paymant share the Coupon-code and show ticket to serviceman and Enjoy your Rewards.\nYou can use the coupon only once ,So Do not Click on Use button before billing of service ")
+                        .font(.caption)
+                        .padding()
+
+                        .background(.yellow.opacity(0.3))
+                        .cornerRadius(10)
+                        .foregroundStyle(.black)
+                                        
                     
                 }
                 .onAppear(perform: {
@@ -127,5 +136,5 @@ struct offerDetailView: View {
 }
 
 #Preview {
-    offerDetailView(data: Offer(email: "Sukhnam", title: "$20 Bonus", image: UIImage(named: "logo")!, description: "This is the descriipton about the offer and the bonus",coupanCode: "34hd",offerCode: "345", expiry: Date()))
+    offerDetailView(data: Offer(email: "Sukhnam", title: "$20 Bonus", image: UIImage(named: "logo")!, description: "This is the descriip",coupanCode: "34hd",offerCode: "345", expiry: Date()))
 }
