@@ -14,7 +14,7 @@ class OfferModel:ObservableObject{
 let database = CKContainer.default().publicCloudDatabase
 
     func fetchOffers() {
-        print("fetch offers functio called")
+//        print("fetch offers functio called")
         self.offerList.removeAll()
         let query = CKQuery(recordType: "Offer", predicate: NSPredicate(value: true))
         
@@ -43,7 +43,7 @@ let database = CKContainer.default().publicCloudDatabase
                                 self.offerList.append(Offer(email: email, title: title, image: image, description: description,coupanCode: coupanCode,offerCode: offerCode,expiry: expiry))
                             }
                         }
-                        print(title)
+//                        print(title)
 //                            DispatchQueue.main.async {
 //                                self.offerList.append(Offer(email: email, title: title, image: imagex, description: description))
 //

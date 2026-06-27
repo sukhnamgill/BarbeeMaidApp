@@ -11,6 +11,7 @@ struct offerDetailView: View {
     @State var status:Bool = false
     @State var sheetOpen:Bool = false
     @StateObject var radeemSys = RadeemSys()
+    @State var listradeem:[radeemModel] = []
     var data:Offer
     var body: some View {
         
@@ -76,23 +77,14 @@ struct offerDetailView: View {
                 
                 Button {
                     print("clicked")
-                    print(radeemSys.radeemList)
-                    if !status{
-                        for i in radeemSys.radeemList{
-                            print(i)
-                            if i.offerCode == data.offerCode{
-                                print(i.offer)
-                                print(data.title)
-                                status = true
-                            }
-                            
-                        }
+//                    print(radeemSys.radeemList)
+                    
                         if !status{
                             radeemSys.saveRadeem(offername: data.title, status: true,offerCode: data.offerCode)
                             sheetOpen = true
                             status = true
                             
-                        }
+                        
                     }
                     
 
@@ -123,11 +115,16 @@ struct offerDetailView: View {
         .sheet(isPresented: $sheetOpen, content: {
             RadeemcardView(title: data.title, coupanCode: data.coupanCode)        })
         .onAppear {
-//            print("data fetched")
-            
-            radeemSys.fetchRadeem()
-            
-            
+//
+            for i in listradeem{
+                print(i)
+                if i.offerCode == data.offerCode{
+                    print(i.offer)
+                    print(data.title)
+                    status = true
+                }
+                
+            }
             
         }
     }

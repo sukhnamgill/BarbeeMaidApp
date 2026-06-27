@@ -29,7 +29,7 @@ class RadeemSys:ObservableObject{
             
         }
     }
-    func fetchRadeem() {
+    func fetchRadeem(completion: @escaping (_ list:[radeemModel])->Void) {
         
         let query = CKQuery(
             recordType: "Radeem",
@@ -51,7 +51,7 @@ class RadeemSys:ObservableObject{
                     else {
                         return nil
                     }
-                     print("Data is stored")
+//                     print("Data is stored")
                     return radeemModel(
                         id: record.recordID,
                         offer: offer,
@@ -60,10 +60,9 @@ class RadeemSys:ObservableObject{
                     )
                 }
                 
-                DispatchQueue.main.async {
-                    self.radeemList = records
-                    print(self.radeemList)
-                }
+                
+                    completion(records)
+                
                 
             case .failure(let error):
                 print("Fetch Error: \(error.localizedDescription)")
